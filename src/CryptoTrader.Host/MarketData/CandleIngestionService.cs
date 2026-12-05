@@ -68,7 +68,9 @@ public sealed class CandleIngestionService : BackgroundService
         var subscriptions = SelectSubscriptions();
         if (subscriptions.Count == 0)
         {
-            _logger.LogWarning("Market data subscriptions are empty. Candle ingestion is idle.");
+            _logger.LogWarning(
+                "Market data subscriptions are empty. Candle ingestion is idle. Pending candles are still retried.");
+            await RetryPendingAsync(stoppingToken);
             return;
         }
 
