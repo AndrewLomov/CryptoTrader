@@ -25,3 +25,4 @@ secrets/
 *.pfx
 *.key
 *.pem
+/.vs/CryptoTrader.slnx/v18/.suo
