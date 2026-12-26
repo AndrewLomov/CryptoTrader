@@ -19,6 +19,8 @@ project.fragment.lock.json
 .env
 .env.*
 !.env.example
+deploy/logs/**
+!deploy/logs/.gitkeep
 appsettings.*.local.json
 secrets.json
 secrets/

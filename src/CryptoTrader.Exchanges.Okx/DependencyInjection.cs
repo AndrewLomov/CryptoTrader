@@ -21,12 +21,13 @@ public static class OkxServiceCollectionExtensions
 
         services.AddOptions<OkxOptions>()
             .Bind(configuration.GetSection(OkxOptions.SectionName))
-            .PostConfigure(options =>
+            .PostConfigure<IConfiguration>((options, root) =>
             {
-                if (options.InstrumentTypes is { Length: > 0 })
-                {
-                    options.InstrumentTypes = OkxInstrumentTypes.Normalize(options.InstrumentTypes);
-                }
+                // The binder appends configuration array items onto the property initializer.
+                // Reading the section avoids a duplicate SPOT/SWAP pair from appsettings.
+                var configured = ReadInstrumentTypes(root);
+                options.InstrumentTypes = OkxInstrumentTypes.Normalize(
+                    configured ?? [OkxInstrumentTypes.Spot, OkxInstrumentTypes.Swap]);
             });
         services.TryAddSingleton(TimeProvider.System);
 
@@ -69,6 +70,17 @@ public static class OkxServiceCollectionExtensions
         services.AddSingleton<OkxExchangeAdapter>();
         services.AddSingleton<IExchangeAdapter>(provider => provider.GetRequiredService<OkxExchangeAdapter>());
         return services;
+    }
+
+    private static string[]? ReadInstrumentTypes(IConfiguration configuration)
+    {
+        var section = configuration.GetSection(OkxOptions.SectionName).GetSection(nameof(OkxOptions.InstrumentTypes));
+        if (!section.Exists())
+        {
+            return null;
+        }
+
+        return section.GetChildren().Select(child => child.Value ?? string.Empty).ToArray();
     }
 
     private static bool IsEnabled(IConfiguration configuration)

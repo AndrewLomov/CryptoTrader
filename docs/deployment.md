@@ -84,6 +84,8 @@ curl.exe http://127.0.0.1:8080/metrics
 
 `/health/live`, `/health/ready` и `/health/feeds` анонимны. Ready проверяет PostgreSQL и не проверяет биржу. `/metrics` остаётся на loopback вместе с портом 8080.
 
+Локальный профиль Paper для OKX `BTC-USDT` на `1h` и `4h`, прогрев истории, запуск `trend-following` и наблюдение за виртуальным счётом описаны в [okx-paper-trading.md](okx-paper-trading.md). `MarketData:Subscriptions` в `appsettings.json` содержит только эту подписку. Адаптер Bybit остаётся в конфигурации, но без строки подписки потоки Bybit не открываются.
+
 Остановка без удаления данных:
 
 ```text

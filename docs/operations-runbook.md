@@ -205,4 +205,4 @@ docker compose restart cryptotrader
 1. `GET https://openapi.okx.com/api/v5/public/instruments?instType=SPOT` — в `data` есть `BTC-USDT`, `state` читается как есть.
 2. `GET https://openapi.okx.com/api/v5/market/ticker?instId=BTC-USDT` — `last` положительный.
 3. `GET https://openapi.okx.com/api/v5/market/books?instId=BTC-USDT&sz=50` — снимок, не доказанная непрерывная книга.
-4. После запуска стека с `Okx:Enabled=true` и подпиской `OKX` / `BTC-USDT` / `1m`: `GET /health/feeds` без ключа показывает подписку, `GET /api/v1/paper-accounts` с `X-Api-Key` показывает счёт OKX только после закрытой допустимой свечи. Приватные пути OKX не вызывают.
+4. После запуска стека с `Okx:Enabled=true` и подписками `OKX` / `BTC-USDT` / `1h` и `4h`: `GET /health/feeds` без ключа показывает обе подписки. `GET /api/v1/paper-accounts` с `X-Api-Key` показывает счёт OKX/USDT только после закрытой свечи не старше `MarketData:StaleAfterSeconds`. Приватные пути OKX не вызывают. Сценарий Paper — в [okx-paper-trading.md](okx-paper-trading.md).

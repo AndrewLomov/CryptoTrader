@@ -29,6 +29,19 @@ builder.Host.UseSerilog((context, _, loggerConfiguration) =>
         .MinimumLevel.Is(level)
         .Enrich.FromLogContext()
         .WriteTo.Console(new RedactingJsonFormatter());
+
+    var logDirectory = context.Configuration["Observability:LogDirectory"];
+    if (!string.IsNullOrWhiteSpace(logDirectory))
+    {
+        Directory.CreateDirectory(logDirectory);
+        loggerConfiguration.WriteTo.File(
+            new RedactingJsonFormatter(),
+            Path.Combine(logDirectory, "cryptotrader.log"),
+            rollingInterval: RollingInterval.Day,
+            rollOnFileSizeLimit: true,
+            fileSizeLimitBytes: 20 * 1024 * 1024,
+            retainedFileCountLimit: 30);
+    }
 });
 
 builder.Services.AddApplication(builder.Configuration);
